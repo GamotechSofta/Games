@@ -20,6 +20,7 @@ import helpDeskRoutes from './routes/helpDesk/helpDeskRoutes.js';
 import dashboardRoutes from './routes/dashboard/dashboardRoutes.js';
 import rateRoutes from './routes/rate/rateRoutes.js';
 import gameRoutes, { adminGameRoutes } from './routes/game.routes.js';
+import popokRoutes from './routes/popok.routes.js';
 import { casinoProviderCallback } from './controllers/game.controller.js';
 import bankDetailRoutes from './routes/bankDetail/bankDetailRoutes.js';
 import commissionRoutes from './routes/commission/commissionRoutes.js';
@@ -118,7 +119,15 @@ app.use(compression({
     return compression.filter(req, res);
   },
 }));
-app.use(express.json({ limit: '100kb' }));
+app.use(express.json({
+    limit: '100kb',
+    verify: (req, _res, buf) => {
+        const url = String(req.originalUrl || '');
+        if (url.startsWith('/api/popok') || url.startsWith('/api/v1/popok')) {
+            req.rawBody = buf.toString('utf8');
+        }
+    },
+}));
 app.use(express.urlencoded({ extended: true, limit: '100kb' }));
 app.use(limitApiConcurrency);
 
@@ -227,6 +236,8 @@ app.use('/api/v1/wallet', walletRoutes);
 app.use('/api/wallet', gapWalletRoutes);
 app.use('/api/game', gameRoutes);
 app.use('/api/v1/game', gameRoutes);
+app.use('/api/popok', popokRoutes);
+app.use('/api/v1/popok', popokRoutes);
 
 // ── Chimera Hub callback aliases ──────────────────────────────────────────
 // Chimera Hub was given https://api.aakda.in as base URL.

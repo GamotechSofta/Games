@@ -68,6 +68,14 @@ const MAIN_NAV = [
     icon: IconCasinoFilled,
   },
   {
+    id: 'popok-games',
+    labelKey: 'sidebar.popokGames',
+    fallback: 'PopOK Gaming',
+    path: '/popok-games',
+    icon: IconCasinoFilled,
+    badge: 'NEW',
+  },
+  {
     id: 'providers',
     labelKey: 'sidebar.providers',
     path: '/providers',
@@ -229,7 +237,7 @@ function DesktopSidebar({ collapsed }) {
                 <NavRow
                   collapsed={collapsed}
                   active={active}
-                  label={t(item.labelKey)}
+                  label={item.fallback ? t(item.labelKey, { defaultValue: item.fallback }) : t(item.labelKey)}
                   icon={Icon}
                   letter={item.letter}
                   badge={item.badge}

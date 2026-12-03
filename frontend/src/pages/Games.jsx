@@ -239,6 +239,15 @@ const Games = () => {
         <div className="flex items-center gap-2 flex-1 sm:max-w-md justify-end">
           <button
             type="button"
+            onClick={() => navigate('/popok-games')}
+            className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#d32f2f] hover:bg-[#b71c1c] text-white shadow-sm transition"
+          >
+            <FaGamepad className="text-xs" />
+            <span>PopOK Gaming</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => navigate('/providers')}
             className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-white/10 dark:hover:bg-white/15 text-gray-800 dark:text-white transition"
           >
