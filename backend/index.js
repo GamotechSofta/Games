@@ -21,6 +21,7 @@ import dashboardRoutes from './routes/dashboard/dashboardRoutes.js';
 import rateRoutes from './routes/rate/rateRoutes.js';
 import gameRoutes, { adminGameRoutes } from './routes/game.routes.js';
 import popokRoutes from './routes/popok.routes.js';
+import orengRoutes from './routes/oreng.routes.js';
 import { casinoProviderCallback } from './controllers/game.controller.js';
 import bankDetailRoutes from './routes/bankDetail/bankDetailRoutes.js';
 import commissionRoutes from './routes/commission/commissionRoutes.js';
@@ -238,6 +239,8 @@ app.use('/api/game', gameRoutes);
 app.use('/api/v1/game', gameRoutes);
 app.use('/api/popok', popokRoutes);
 app.use('/api/v1/popok', popokRoutes);
+app.use('/api/oreng', orengRoutes);
+app.use('/api/v1/oreng', orengRoutes);
 
 // ── Chimera Hub callback aliases ──────────────────────────────────────────
 // Chimera Hub was given https://api.aakda.in as base URL.

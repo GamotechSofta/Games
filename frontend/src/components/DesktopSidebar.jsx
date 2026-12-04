@@ -76,6 +76,14 @@ const MAIN_NAV = [
     badge: 'NEW',
   },
   {
+    id: 'oreng-games',
+    labelKey: 'sidebar.orengGames',
+    fallback: 'Oreng Games',
+    path: '/oreng-games',
+    icon: IconCasinoFilled,
+    badge: 'NEW',
+  },
+  {
     id: 'providers',
     labelKey: 'sidebar.providers',
     path: '/providers',

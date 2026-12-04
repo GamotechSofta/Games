@@ -248,6 +248,15 @@ const Games = () => {
 
           <button
             type="button"
+            onClick={() => navigate('/oreng-games')}
+            className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-orange-600 hover:bg-orange-700 text-white shadow-sm transition"
+          >
+            <FaGamepad className="text-xs" />
+            <span>Oreng Games</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => navigate('/providers')}
             className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-white/10 dark:hover:bg-white/15 text-gray-800 dark:text-white transition"
           >

@@ -47,6 +47,7 @@ const KingBazaarMarket = lazy(() => import('../pages/KingBazaarMarket'));
 const GameRate = lazy(() => import('../pages/GameRate'));
 const Games = lazy(() => import('../pages/Games'));
 const PopokGames = lazy(() => import('../pages/PopokGames'));
+const OrengGames = lazy(() => import('../pages/OrengGames'));
 const GamePlayer = lazy(() => import('../pages/GamePlayer'));
 const Providers = lazy(() => import('../pages/Providers'));
 const Wallet = lazy(() => import('../pages/Wallet'));
@@ -112,6 +113,7 @@ const PUBLIC_BROWSE_PATHS = new Set([
   '/',
   '/games',
   '/popok-games',
+  '/oreng-games',
   '/providers',
   '/markets',
   '/startline-dashboard',
@@ -402,6 +404,7 @@ export default function ProtectedApp() {
             <Route path="/game-rate" element={<GameRate />} />
             <Route path="/games" element={<Games />} />
             <Route path="/popok-games" element={<PopokGames />} />
+            <Route path="/oreng-games" element={<OrengGames />} />
             <Route path="/games/play/:gameId" element={<GamePlayer />} />
             <Route path="/games/play" element={<GamePlayer />} />
             <Route path="/game/play/:gameId" element={<GamePlayer />} />
